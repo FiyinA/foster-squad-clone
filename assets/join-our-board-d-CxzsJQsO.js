@@ -1,0 +1,1 @@
+const t=1265,g=900,b=[{k:"bg",x:0,y:0,w:1265,h:900,bg:"rgb(255, 255, 255)",bw:"0px",bc:"rgb(0, 0, 0)",bb:"0px",bbc:"rgb(0, 0, 0)"}],h={width:1265,height:900,items:b};export{h as default,g as height,b as items,t as width};
