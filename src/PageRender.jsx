@@ -1,3 +1,4 @@
+import { toHash } from './links';
 const FAMILY = (ff) => {
   const f = (ff || '').toLowerCase();
   if (f.includes('oswald')) return 'Oswald, sans-serif';
