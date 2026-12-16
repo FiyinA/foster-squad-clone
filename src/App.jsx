@@ -1,3 +1,5 @@
+import MobileApp from './MobileApp';
+
 const NAV = [
   { label: 'Home', href: 'https://www.fostersquad.org/', active: true },
   { label: 'About', href: 'https://www.fostersquad.org/about' },
@@ -370,16 +372,19 @@ function Footer() {
 
 export default function App() {
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-white">
-      <div className="w-[1265px]">
-        <Header />
-        <Hero />
-        <Panels />
-        <Cards />
-        <Quote />
-        <ThankYou />
-        <Footer />
+    <>
+      <div className="hidden min-h-screen w-full overflow-x-hidden bg-white xl:block">
+        <div className="w-[1265px]">
+          <Header />
+          <Hero />
+          <Panels />
+          <Cards />
+          <Quote />
+          <ThankYou />
+          <Footer />
+        </div>
       </div>
-    </div>
+      <MobileApp />
+    </>
   );
 }
