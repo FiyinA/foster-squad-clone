@@ -86,18 +86,18 @@ const M_LOGOS = [
 ];
 
 const M_SPONSORS = [
-  { label: 'Burlington Bees', href: 'https://gobees.com/landing/index', mt: 0 },
+  { top: 0, lines: ['Burlington Bees'], href: 'https://gobees.com/landing/index' },
   {
-    label: 'Iowa Economic Development Authority',
+    top: 24,
+    lines: ['Iowa Economic Development Authority'],
     href: 'https://opportunityiowa.gov/about/iowa-economic-development-authority',
-    mt: 0,
   },
-  { label: 'Turner Construction', href: 'https://www.turnerconstruction.com/', mt: 0 },
-  { label: 'Vesel Technology Principal - Matt Sunde', href: 'https://www.principal.com/', mt: 9 },
-  { label: 'BrownWinick', href: 'https://www.brownwinick.com/', mt: 0 },
-  { label: 'Peoples Company', href: 'https://peoplescompany.com/', mt: 9 },
-  { label: 'Members 1st Community Credit Union', href: 'https://www.members1st.com/', mt: 0 },
-  { label: 'Iowa Department of Health & Human Services', href: 'https://hhs.iowa.gov/', mt: 0 },
+  { top: 47, lines: ['Turner Construction'], href: 'https://www.turnerconstruction.com/' },
+  { top: 81, lines: ['Vesel Technology', 'Principal - Matt Sunde'], href: 'https://www.principal.com/' },
+  { top: 129, lines: ['BrownWinick'], href: 'https://www.brownwinick.com/' },
+  { top: 163, lines: ['Peoples Company'], href: 'https://peoplescompany.com/' },
+  { top: 186, lines: ['Members 1st Community Credit Union'], href: 'https://www.members1st.com/' },
+  { top: 210, lines: ['Iowa Department of Health & Human', 'Services'], href: 'https://hhs.iowa.gov/' },
 ];
 
 function QuickIcon({ type }) {
@@ -296,12 +296,12 @@ export default function MobileApp() {
             </h2>
             <div className="flex w-full flex-col items-start">
               {M_CARDS.map((c) => (
-                <div key={c.title} className="mb-[50px] w-full px-[12px] pt-[10px]">
+                <div key={c.title} className="mb-[40px] w-full px-[12px] pt-[10px]">
                   <a href={c.href} target={c.target} rel={c.target === '_blank' ? 'noreferrer' : undefined} className="block w-[297px]">
                     <img src={c.img} alt={c.alt} className="block h-[231px] w-[297px] object-cover" />
                     <div className="relative -mt-[32px] w-[164px] bg-white pb-[25px] pl-[7px] pr-[8px] pt-[7px] shadow-[0_4px_10px_rgba(0,0,0,0.1)]">
                       <h4
-                        className="m-0 font-oswald text-[15px] font-normal text-[#333333]"
+                        className="m-0 font-opensans text-[15px] font-bold tracking-[1.2px] text-[#577083]"
                         style={{ lineHeight: c.lh }}
                       >
                         {c.title}
@@ -352,20 +352,22 @@ export default function MobileApp() {
                 />
               ))}
 
-              <div className="absolute left-[30px] top-[899px] w-[250px]">
-                {M_SPONSORS.map((s) => (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="block font-oswald text-[17px] font-normal leading-[24.5px] text-black underline"
-                    style={{ marginTop: s.mt }}
-                  >
-                    {s.label}
-                  </a>
-                ))}
-              </div>
+              {M_SPONSORS.map((sp) => (
+                <a
+                  key={sp.lines[0]}
+                  href={sp.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="absolute left-[10px] block whitespace-nowrap font-oswald text-[17px] font-normal leading-[23.5px] text-black underline"
+                  style={{ top: 899 + sp.top }}
+                >
+                  {sp.lines.map((ln) => (
+                    <span key={ln} className="block">
+                      {ln}
+                    </span>
+                  ))}
+                </a>
+              ))}
 
               <img
                 src="/images/img10.png"
@@ -384,20 +386,17 @@ export default function MobileApp() {
 
             <div className="absolute left-[20px] top-[163px] font-inter text-[15px] leading-[25px] text-black">
               <p className="m-0 h-[26px] leading-[25px]">
-                <span className="font-avenir text-[15px]">Email</span>
-                <span>:</span>{' '}
-                <a href={EMAIL_HREF} className="ml-[10px] text-black no-underline">
+                <span className="font-avenir text-[15px] font-extrabold">Email:</span>
+                <a href={EMAIL_HREF} className="ml-[6px] text-black no-underline">
                   fosterSQUADiowa@gmail.com
                 </a>
               </p>
               <p className="m-0 h-[26px] leading-[25px]">
-                <span className="font-avenir text-[15px]">Phone</span>
-                <span>:</span> <span className="ml-[8px]">515.516.0403</span>
+                <span className="font-avenir text-[15px] font-extrabold">Phone:</span> <span className="ml-[3px]">515.516.0403</span>
               </p>
               <p className="m-0 h-[26px] leading-[25px]">
-                <span className="font-avenir text-[15px]">Facebook</span>
-                <span>:</span>{' '}
-                <a href={FB_HREF} target="_blank" rel="noreferrer" className="ml-[3px] text-black no-underline">
+                <span className="font-avenir text-[15px] font-extrabold">Facebook:</span>
+                <a href={FB_HREF} target="_blank" rel="noreferrer" className="ml-[6px] text-black no-underline">
                   FosterSQUADiowa
                 </a>
               </p>
@@ -443,7 +442,7 @@ export default function MobileApp() {
               </form>
             </div>
 
-            <div className="absolute left-0 top-[720px] flex h-[68px] w-full items-start bg-[#2b325f] pl-[26px] pt-[22px]">
+            <div className="absolute left-0 top-[720px] flex h-[68px] w-full items-start bg-[#2b345f] pl-[26px] pt-[22px]">
               <a href={FB_HREF} target="_blank" rel="noreferrer" aria-label="Facebook">
                 <img src="/images/mob-fb.png" alt="Facebook" className="block h-[35px] w-[35px]" />
               </a>
