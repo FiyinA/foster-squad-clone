@@ -1,4 +1,6 @@
 import MobileApp from './MobileApp';
+import GenericApp, { useRouteSlug } from './GenericApp';
+import SiteHeader from './SiteHeader';
 
 const NAV = [
   { label: 'Home', href: 'https://www.fostersquad.org/', active: true },
@@ -113,26 +115,6 @@ const QUICK_LINKS = [
   { label: 'Events', href: 'https://www.fostersquad.org/events', underline: true },
   { label: 'Contact', href: 'https://www.fostersquad.org/copy-of-contact' },
 ];
-
-function Header() {
-  return (
-    <header className="sticky top-0 z-50 h-[65px] w-full shrink-0">
-      <div className="absolute inset-0 bg-[rgba(0,0,0,0.62)]" />
-      <div className="relative mx-auto flex h-full w-[980px] items-start justify-start pl-[17.5px] pt-[13px]">
-        {NAV.map((item) => (
-          <a
-            key={item.label}
-            href={item.href}
-            className="flex h-[45px] items-center px-[5px] font-avenir text-[16px] leading-[45px]"
-            style={{ color: item.active ? '#ebc03e' : '#ffffff' }}
-          >
-            <span className="px-[10px] leading-[45px]">{item.label}</span>
-          </a>
-        ))}
-      </div>
-    </header>
-  );
-}
 
 function Hero() {
   return (
@@ -371,11 +353,15 @@ function Footer() {
 }
 
 export default function App() {
+  const slug = useRouteSlug();
+  if (slug && slug !== '/') {
+    return <GenericApp slug={slug} />;
+  }
   return (
     <>
       <div className="hidden min-h-screen w-full overflow-x-hidden bg-white xl:block">
         <div className="w-[1265px]">
-          <Header />
+          <SiteHeader slug="" />
           <Hero />
           <Panels />
           <Cards />
