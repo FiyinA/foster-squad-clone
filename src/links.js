@@ -1,3 +1,5 @@
+import { pages } from './pages.generated';
+
 export const SLUG_MAP = {
   '': '',
   'copy-of-contact': 'copy-of-contact',
@@ -6,13 +8,12 @@ export const SLUG_MAP = {
 export function toHash(href) {
   if (!href) return '#/';
   if (href.startsWith('#')) return href;
-  const base = 'https://www.fostersquad.org';
-  if (href === base || href === base + '/') return '#/';
-  if (href.startsWith(base)) {
-    const p = href.slice(base.length).replace(/^\//, '').split('?')[0].split('#')[0].replace(/\/$/, '');
-    return p ? '#/' + p : '#/';
-  }
-  return href;
+  const m = href.match(/^https?:\/\/(?:www\.)?fostersquad\.org(?:\/([^?#]*))?/i);
+  if (!m) return href;
+  const path = (m[1] || '').replace(/^\/+|\/+$/g, '');
+  if (!path) return '#/';
+  const seg = path.split('/')[0];
+  return pages[seg] ? '#/' + seg : href;
 }
 
 export const NAV_ITEMS = [

@@ -102,8 +102,8 @@ export default function PageRender({ data }) {
       {links.map((l, i) => (
         <a
           key={`l${i}`}
-          href={l.href}
-          target={l.href.startsWith('#') ? undefined : '_blank'}
+          href={toHash(l.href)}
+          target={toHash(l.href).startsWith('#') ? undefined : '_blank'}
           rel="noreferrer"
           style={{ '--x': `${l.x}px`, '--y': `${l.y}px`, '--w': `${l.w}px`, '--h': `${l.h}px` }}
           className="absolute block [left:var(--x)] [top:var(--y)] [width:var(--w)] [height:var(--h)]"

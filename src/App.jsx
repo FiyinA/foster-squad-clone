@@ -1,3 +1,4 @@
+import { toHash } from './links';
 import MobileApp from './MobileApp';
 import GenericApp, { useRouteSlug } from './GenericApp';
 import SiteHeader from './SiteHeader';
@@ -138,7 +139,7 @@ function Panels() {
           style={{ backgroundColor: p.bg }}
         >
           <a
-            href={p.href}
+            href={toHash(p.href)}
             className="absolute left-0 right-0 top-[63px] block text-center leading-[56px]"
             style={{ color: p.color }}
           >
@@ -168,7 +169,7 @@ function Cards() {
         {CARDS.map((c) => (
           <a
             key={c.title}
-            href={c.href}
+            href={toHash(c.href)}
             target={c.target}
             rel={c.target === '_blank' ? 'noreferrer' : undefined}
             className="relative block h-[328px] w-[306px] shrink-0 overflow-hidden bg-white shadow-[0_4px_10px_rgba(0,0,0,0.1)]"
@@ -242,7 +243,7 @@ function ThankYou() {
             {col.links.map((lnk) => (
               <a
                 key={lnk.label}
-                href={lnk.href}
+                href={toHash(lnk.href)}
                 target="_blank"
                 rel="noreferrer"
                 className="block font-oswald text-[20px] font-normal leading-[28px] text-black underline"
@@ -338,7 +339,7 @@ function Footer() {
             {QUICK_LINKS.map((q) => (
               <p key={q.label} className="m-0 h-[39px] font-inter text-[15px] leading-[39px] text-black">
                 <a
-                  href={q.href}
+                  href={toHash(q.href)}
                   className={`text-black ${q.underline ? 'underline' : 'no-underline'}`}
                 >
                   {q.label}

@@ -1,5 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
+import { toHash } from './links';
+
 const PHONE_HREF = 'tel:+15155160403';
 const EMAIL_HREF = 'mailto:fosterSQUADiowa@gmail.com';
 const FB_HREF = 'https://www.facebook.com/FosterSQUADiowa';
@@ -208,7 +210,7 @@ export default function MobileApp() {
       <div className="fixed inset-x-0 top-0 z-50" style={{ height: 85 * scale }}>
         <div style={scaledBox(85)}>
           <div style={{ ...scaledInner, height: 85 }} className="bg-[rgba(0,0,0,0.62)]">
-            <a href="https://www.fostersquad.org/" className="absolute left-[10px] top-[12px] block">
+            <a href="#/" className="absolute left-[10px] top-[12px] block">
               <img src="/images/mob-logo.png" alt="Foster SQUAD" className="block h-[48px] w-[104px] object-cover" />
             </a>
             {!menuOpen && (
@@ -245,7 +247,7 @@ export default function MobileApp() {
                 {M_NAV.map((item) => (
                   <li key={item.label} className="relative h-[56px]">
                     <a
-                      href={item.href}
+                      href={toHash(item.href)}
                       onClick={() => setMenuOpen(false)}
                       className="block h-[56px] px-[10px] pt-[18px] font-inter text-[15px] leading-[21px]"
                       style={{ color: item.active ? '#ebc03e' : '#000000' }}
@@ -274,7 +276,7 @@ export default function MobileApp() {
             {M_PANELS.map((p) => (
               <div key={p.title} className="relative w-full" style={{ backgroundColor: p.bg, height: p.h }}>
                 <a
-                  href={p.href}
+                  href={toHash(p.href)}
                   className="absolute left-0 top-[28px] block w-full text-center leading-[39px]"
                   style={{ color: p.color }}
                 >
@@ -297,7 +299,7 @@ export default function MobileApp() {
             <div className="flex w-full flex-col items-start">
               {M_CARDS.map((c) => (
                 <div key={c.title} className="mb-[40px] w-full px-[12px] pt-[10px]">
-                  <a href={c.href} target={c.target} rel={c.target === '_blank' ? 'noreferrer' : undefined} className="block w-[297px]">
+                  <a href={toHash(c.href)} target={c.target} rel={c.target === '_blank' ? 'noreferrer' : undefined} className="block w-[297px]">
                     <img src={c.img} alt={c.alt} className="block h-[231px] w-[297px] object-cover" />
                     <div className="relative -mt-[32px] w-[164px] bg-white pb-[25px] pl-[7px] pr-[8px] pt-[7px] shadow-[0_4px_10px_rgba(0,0,0,0.1)]">
                       <h4
@@ -355,7 +357,7 @@ export default function MobileApp() {
               {M_SPONSORS.map((sp) => (
                 <a
                   key={sp.lines[0]}
-                  href={sp.href}
+                  href={toHash(sp.href)}
                   target="_blank"
                   rel="noreferrer"
                   className="absolute left-[10px] block whitespace-nowrap font-oswald text-[17px] font-normal leading-[23.5px] text-black underline"
